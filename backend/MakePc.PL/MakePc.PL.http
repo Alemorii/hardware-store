@@ -1,0 +1,6 @@
+@MakePc.PL_HostAddress = http://localhost:5177
+
+GET {{MakePc.PL_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
