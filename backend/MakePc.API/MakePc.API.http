@@ -1,0 +1,50 @@
+@MakePc.API_HostAddress = http://localhost:5177
+
+### Listar categorías
+GET {{MakePc.API_HostAddress}}/api/categorias
+Accept: application/json
+
+### Crear categoría
+POST {{MakePc.API_HostAddress}}/api/categorias
+Content-Type: application/json
+
+{
+  "nombre": "Refrigeración"
+}
+
+### Listar productos (opcionalmente filtrando por categoriaId)
+GET {{MakePc.API_HostAddress}}/api/productos
+Accept: application/json
+
+### Listar productos por categoría
+GET {{MakePc.API_HostAddress}}/api/productos?categoriaId=2
+Accept: application/json
+
+### Obtener producto por Id
+GET {{MakePc.API_HostAddress}}/api/productos/1
+Accept: application/json
+
+### Crear producto
+POST {{MakePc.API_HostAddress}}/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Placa de Video RTX 4070",
+  "precio": 750000.00,
+  "cantidad": 10,
+  "categoriaId": 2
+}
+
+### Actualizar producto
+PUT {{MakePc.API_HostAddress}}/api/productos/1
+Content-Type: application/json
+
+{
+  "nombre": "Placa de Video RTX 4070 Super",
+  "precio": 820000.00,
+  "cantidad": 8,
+  "categoriaId": 2
+}
+
+### Eliminar producto
+DELETE {{MakePc.API_HostAddress}}/api/productos/1
