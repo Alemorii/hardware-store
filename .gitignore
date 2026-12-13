@@ -293,6 +293,17 @@ FakesAssemblies/
 .ntvs_analysis.dat
 node_modules/
 
+# Node / Vite
+dist/
+dist-ssr/
+.vite/
+coverage/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
 # Visual Studio 6 build log
 *.plg
 
