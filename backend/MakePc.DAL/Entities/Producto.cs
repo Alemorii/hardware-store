@@ -15,7 +15,7 @@ public class Producto
     [MaxLength(150)]
     public string Nombre { get; set; } = string.Empty;
 
-    [Column(TypeName = "decimal(18,2)")]
+    [Column(TypeName = "numeric(18,2)")]
     [Range(0.01, 999999999.99)]
     public decimal Precio { get; set; }
 

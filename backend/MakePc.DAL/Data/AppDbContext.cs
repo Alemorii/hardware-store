@@ -45,7 +45,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .IsRequired()
                 .HasMaxLength(150);
             entity.Property(p => p.Precio)
-                .HasColumnType("decimal(18,2)");
+                .HasColumnType("numeric(18,2)");
             entity.Property(p => p.Cantidad)
                 .IsRequired();
 

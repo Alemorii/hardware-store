@@ -19,7 +19,7 @@ public class CategoriasController(ICategoriaService categoriaService) : ApiContr
         var categorias = await categoriaService.GetAllAsync(cancellationToken);
         return Ok(categorias);
     }
-
+    //obtener una categoria por id
     [HttpGet("{id:int}")]
     [ProducesResponseType(typeof(CategoriaDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -33,7 +33,7 @@ public class CategoriasController(ICategoriaService categoriaService) : ApiContr
 
         return Ok(categoria);
     }
-
+    //crear un producto
     [HttpPost]
     [ProducesResponseType(typeof(CategoriaDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -50,7 +50,7 @@ public class CategoriasController(ICategoriaService categoriaService) : ApiContr
 
         return CreatedAtAction(nameof(GetById), new { id = result.Data!.Id }, result.Data);
     }
-
+    //actualizar una categoria
     [HttpPut("{id:int}")]
     [ProducesResponseType(typeof(CategoriaDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -64,7 +64,7 @@ public class CategoriasController(ICategoriaService categoriaService) : ApiContr
         var result = await categoriaService.UpdateAsync(id, dto, cancellationToken);
         return FromServiceResult(result);
     }
-
+    //borrar una categoria
     [HttpDelete("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
