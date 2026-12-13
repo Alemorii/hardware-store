@@ -1,6 +1,50 @@
 @MakePc.PL_HostAddress = http://localhost:5177
 
-GET {{MakePc.PL_HostAddress}}/weatherforecast/
+### Listar categorías
+GET {{MakePc.PL_HostAddress}}/api/categorias
 Accept: application/json
 
-###
+### Crear categoría
+POST {{MakePc.PL_HostAddress}}/api/categorias
+Content-Type: application/json
+
+{
+  "nombre": "Refrigeración"
+}
+
+### Listar productos (opcionalmente filtrando por categoriaId)
+GET {{MakePc.PL_HostAddress}}/api/productos
+Accept: application/json
+
+### Listar productos por categoría
+GET {{MakePc.PL_HostAddress}}/api/productos?categoriaId=2
+Accept: application/json
+
+### Obtener producto por Id
+GET {{MakePc.PL_HostAddress}}/api/productos/1
+Accept: application/json
+
+### Crear producto
+POST {{MakePc.PL_HostAddress}}/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Placa de Video RTX 4070",
+  "precio": 750000.00,
+  "cantidad": 10,
+  "categoriaId": 2
+}
+
+### Actualizar producto
+PUT {{MakePc.PL_HostAddress}}/api/productos/1
+Content-Type: application/json
+
+{
+  "nombre": "Placa de Video RTX 4070 Super",
+  "precio": 820000.00,
+  "cantidad": 8,
+  "categoriaId": 2
+}
+
+### Eliminar producto
+DELETE {{MakePc.PL_HostAddress}}/api/productos/1
