@@ -233,6 +233,220 @@ namespace MakePc.Data.Migrations
                     b.ToTable("Productos", (string)null);
 
                     b.UseTptMappingStrategy();
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 22,
+                            Cantidad = 10,
+                            CategoriaId = 8,
+                            MarcaId = 12,
+                            Modelo = "910-005790",
+                            Nombre = "Logitech G203 Lightsync",
+                            Precio = 29.99m
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Cantidad = 10,
+                            CategoriaId = 8,
+                            MarcaId = 7,
+                            Modelo = "CA-9011235-NA",
+                            Nombre = "Corsair HS80 RGB Wireless",
+                            Precio = 149.99m
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Cantidad = 10,
+                            CategoriaId = 8,
+                            MarcaId = 12,
+                            Modelo = "910-006628",
+                            Nombre = "Logitech G Pro X Superlight 2",
+                            Precio = 159.99m
+                        });
+                });
+
+            modelBuilder.Entity("MakePc.Entities.Almacenamiento", b =>
+                {
+                    b.HasBaseType("MakePc.Entities.Producto");
+
+                    b.Property<int>("CapacidadGb")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("EscrituraMbS")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("LecturaMbS")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.ToTable("Almacenamientos", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 13,
+                            Cantidad = 10,
+                            CategoriaId = 4,
+                            MarcaId = 10,
+                            Modelo = "WD10EZEX",
+                            Nombre = "WD Blue 1TB HDD",
+                            Precio = 49.99m,
+                            CapacidadGb = 1000,
+                            EscrituraMbS = 150,
+                            LecturaMbS = 150,
+                            Tipo = "Hdd"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Cantidad = 10,
+                            CategoriaId = 4,
+                            MarcaId = 8,
+                            Modelo = "SA400S37/960G",
+                            Nombre = "Kingston A400 960GB SATA SSD",
+                            Precio = 59.99m,
+                            CapacidadGb = 960,
+                            EscrituraMbS = 450,
+                            LecturaMbS = 500,
+                            Tipo = "SataSsd"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Cantidad = 10,
+                            CategoriaId = 4,
+                            MarcaId = 9,
+                            Modelo = "MZ-V9P2T0B",
+                            Nombre = "Samsung 990 PRO 2TB NVMe",
+                            Precio = 169.99m,
+                            CapacidadGb = 2000,
+                            EscrituraMbS = 6900,
+                            LecturaMbS = 7450,
+                            Tipo = "NVMe"
+                        });
+                });
+
+            modelBuilder.Entity("MakePc.Entities.Fuente", b =>
+                {
+                    b.HasBaseType("MakePc.Entities.Producto");
+
+                    b.Property<string>("Certificacion")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<bool>("Modular")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("PotenciaWatts")
+                        .HasColumnType("integer");
+
+                    b.ToTable("Fuentes", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 16,
+                            Cantidad = 10,
+                            CategoriaId = 6,
+                            MarcaId = 11,
+                            Modelo = "MPE-5501-ACAAB",
+                            Nombre = "Cooler Master MWE 550W Bronze",
+                            Precio = 54.99m,
+                            Certificacion = "80 Plus Bronze",
+                            Modular = false,
+                            PotenciaWatts = 550
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Cantidad = 10,
+                            CategoriaId = 6,
+                            MarcaId = 7,
+                            Modelo = "CP-9020262",
+                            Nombre = "Corsair RM750e 750W Gold",
+                            Precio = 99.99m,
+                            Certificacion = "80 Plus Gold",
+                            Modular = true,
+                            PotenciaWatts = 750
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Cantidad = 10,
+                            CategoriaId = 6,
+                            MarcaId = 5,
+                            Modelo = "MPG-A1000G-PCIE5",
+                            Nombre = "MSI MPG A1000G 1000W Gold",
+                            Precio = 169.99m,
+                            Certificacion = "80 Plus Gold",
+                            Modular = true,
+                            PotenciaWatts = 1000
+                        });
+                });
+
+            modelBuilder.Entity("MakePc.Entities.Gabinete", b =>
+                {
+                    b.HasBaseType("MakePc.Entities.Producto");
+
+                    b.Property<string>("FactorFormaMaximo")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<bool>("IncluyeVentiladores")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("MaxLongitudGpuMm")
+                        .HasColumnType("integer");
+
+                    b.ToTable("Gabinetes", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 19,
+                            Cantidad = 10,
+                            CategoriaId = 7,
+                            MarcaId = 11,
+                            Modelo = "MCB-Q300L-KANN-S00",
+                            Nombre = "Cooler Master MasterBox Q300L",
+                            Precio = 49.99m,
+                            FactorFormaMaximo = "MicroATX",
+                            IncluyeVentiladores = true,
+                            MaxLongitudGpuMm = 310
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Cantidad = 10,
+                            CategoriaId = 7,
+                            MarcaId = 7,
+                            Modelo = "CC-9011200-WW",
+                            Nombre = "Corsair 4000D Airflow",
+                            Precio = 94.99m,
+                            FactorFormaMaximo = "ATX",
+                            IncluyeVentiladores = true,
+                            MaxLongitudGpuMm = 360
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Cantidad = 10,
+                            CategoriaId = 7,
+                            MarcaId = 5,
+                            Modelo = "MAG-PANO-100R-PZ",
+                            Nombre = "MSI MAG PANO 100R PZ",
+                            Precio = 139.99m,
+                            FactorFormaMaximo = "EATX",
+                            IncluyeVentiladores = true,
+                            MaxLongitudGpuMm = 380
+                        });
                 });
 
             modelBuilder.Entity("MakePc.Entities.MemoriaRam", b =>
@@ -257,6 +471,53 @@ namespace MakePc.Data.Migrations
                         .HasColumnType("character varying(30)");
 
                     b.ToTable("MemoriasRam", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 7,
+                            Cantidad = 10,
+                            CategoriaId = 3,
+                            MarcaId = 7,
+                            Modelo = "CMK16GX4M2B3200C16",
+                            Nombre = "Corsair Vengeance LPX 16GB (2x8GB) DDR4",
+                            Precio = 44.99m,
+                            CapacidadGb = 16,
+                            FrecuenciaMhz = 3200,
+                            LatenciaCl = 16,
+                            Modulos = 2,
+                            Tipo = "DDR4"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Cantidad = 10,
+                            CategoriaId = 3,
+                            MarcaId = 8,
+                            Modelo = "KF556C36BBE-16",
+                            Nombre = "Kingston Fury Beast 16GB (1x16GB) DDR5",
+                            Precio = 59.99m,
+                            CapacidadGb = 16,
+                            FrecuenciaMhz = 5600,
+                            LatenciaCl = 36,
+                            Modulos = 1,
+                            Tipo = "DDR5"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Cantidad = 10,
+                            CategoriaId = 3,
+                            MarcaId = 7,
+                            Modelo = "CMK32GX5M2B6000C30",
+                            Nombre = "Corsair Vengeance 32GB (2x16GB) DDR5",
+                            Precio = 114.99m,
+                            CapacidadGb = 32,
+                            FrecuenciaMhz = 6000,
+                            LatenciaCl = 30,
+                            Modulos = 2,
+                            Tipo = "DDR5"
+                        });
                 });
 
             modelBuilder.Entity("MakePc.Entities.Motherboard", b =>
@@ -292,6 +553,123 @@ namespace MakePc.Data.Migrations
                         .HasColumnType("character varying(30)");
 
                     b.ToTable("Motherboards", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 4,
+                            Cantidad = 10,
+                            CategoriaId = 5,
+                            MarcaId = 5,
+                            Modelo = "B550M-PRO-VDH",
+                            Nombre = "MSI B550M PRO-VDH",
+                            Precio = 119.99m,
+                            Chipset = "B550",
+                            FactorForma = "MicroATX",
+                            MaxRamGb = 128,
+                            SlotsM2 = 2,
+                            SlotsRam = 4,
+                            Socket = "AM4",
+                            TipoMemoria = "DDR4"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Cantidad = 10,
+                            CategoriaId = 5,
+                            MarcaId = 6,
+                            Modelo = "B760M-DS3H",
+                            Nombre = "Gigabyte B760M DS3H",
+                            Precio = 139.99m,
+                            Chipset = "B760",
+                            FactorForma = "MicroATX",
+                            MaxRamGb = 192,
+                            SlotsM2 = 2,
+                            SlotsRam = 4,
+                            Socket = "LGA1700",
+                            TipoMemoria = "DDR5"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Cantidad = 10,
+                            CategoriaId = 5,
+                            MarcaId = 4,
+                            Modelo = "ROG-STRIX-B650E-F",
+                            Nombre = "ASUS ROG STRIX B650E-F",
+                            Precio = 259.99m,
+                            Chipset = "B650E",
+                            FactorForma = "ATX",
+                            MaxRamGb = 128,
+                            SlotsM2 = 3,
+                            SlotsRam = 4,
+                            Socket = "AM5",
+                            TipoMemoria = "DDR5"
+                        });
+                });
+
+            modelBuilder.Entity("MakePc.Entities.PlacaDeVideo", b =>
+                {
+                    b.HasBaseType("MakePc.Entities.Producto");
+
+                    b.Property<string>("Chipset")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<int>("LongitudMm")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("TdpWatts")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("VramGb")
+                        .HasColumnType("integer");
+
+                    b.ToTable("PlacasDeVideo", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 10,
+                            Cantidad = 10,
+                            CategoriaId = 2,
+                            MarcaId = 5,
+                            Modelo = "RTX-4060-VENTUS-2X-8G",
+                            Nombre = "MSI GeForce RTX 4060 Ventus 2X",
+                            Precio = 299.99m,
+                            Chipset = "RTX 4060",
+                            LongitudMm = 199,
+                            TdpWatts = 115,
+                            VramGb = 8
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Cantidad = 10,
+                            CategoriaId = 2,
+                            MarcaId = 4,
+                            Modelo = "DUAL-RX7800XT-O16G",
+                            Nombre = "ASUS Dual Radeon RX 7800 XT",
+                            Precio = 499.99m,
+                            Chipset = "RX 7800 XT",
+                            LongitudMm = 280,
+                            TdpWatts = 263,
+                            VramGb = 16
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Cantidad = 10,
+                            CategoriaId = 2,
+                            MarcaId = 6,
+                            Modelo = "GV-N408SGAMING-OC-16GD",
+                            Nombre = "Gigabyte GeForce RTX 4080 SUPER Gaming OC",
+                            Precio = 1049.99m,
+                            Chipset = "RTX 4080 SUPER",
+                            LongitudMm = 342,
+                            TdpWatts = 320,
+                            VramGb = 16
+                        });
                 });
 
             modelBuilder.Entity("MakePc.Entities.Procesador", b =>
@@ -322,6 +700,59 @@ namespace MakePc.Data.Migrations
                         .HasColumnType("integer");
 
                     b.ToTable("Procesadores", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Cantidad = 10,
+                            CategoriaId = 1,
+                            MarcaId = 1,
+                            Modelo = "100-100000065BOX",
+                            Nombre = "AMD Ryzen 5 5600X",
+                            Precio = 149.99m,
+                            FrecuenciaBaseGhz = 3.70m,
+                            FrecuenciaBoostGhz = 4.60m,
+                            GraficosIntegrados = false,
+                            Hilos = 12,
+                            Nucleos = 6,
+                            Socket = "AM4",
+                            TdpWatts = 65
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Cantidad = 10,
+                            CategoriaId = 1,
+                            MarcaId = 1,
+                            Modelo = "100-100001015BOX",
+                            Nombre = "AMD Ryzen 5 7600",
+                            Precio = 219.99m,
+                            FrecuenciaBaseGhz = 3.80m,
+                            FrecuenciaBoostGhz = 5.10m,
+                            GraficosIntegrados = true,
+                            Hilos = 12,
+                            Nucleos = 6,
+                            Socket = "AM5",
+                            TdpWatts = 65
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Cantidad = 10,
+                            CategoriaId = 1,
+                            MarcaId = 2,
+                            Modelo = "BX8071514700K",
+                            Nombre = "Intel Core i7-14700K",
+                            Precio = 399.99m,
+                            FrecuenciaBaseGhz = 3.40m,
+                            FrecuenciaBoostGhz = 5.60m,
+                            GraficosIntegrados = true,
+                            Hilos = 28,
+                            Nucleos = 20,
+                            Socket = "LGA1700",
+                            TdpWatts = 125
+                        });
                 });
 
             modelBuilder.Entity("MakePc.Entities.Producto", b =>
@@ -343,6 +774,33 @@ namespace MakePc.Data.Migrations
                     b.Navigation("Marca");
                 });
 
+            modelBuilder.Entity("MakePc.Entities.Almacenamiento", b =>
+                {
+                    b.HasOne("MakePc.Entities.Producto", null)
+                        .WithOne()
+                        .HasForeignKey("MakePc.Entities.Almacenamiento", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("MakePc.Entities.Fuente", b =>
+                {
+                    b.HasOne("MakePc.Entities.Producto", null)
+                        .WithOne()
+                        .HasForeignKey("MakePc.Entities.Fuente", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("MakePc.Entities.Gabinete", b =>
+                {
+                    b.HasOne("MakePc.Entities.Producto", null)
+                        .WithOne()
+                        .HasForeignKey("MakePc.Entities.Gabinete", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("MakePc.Entities.MemoriaRam", b =>
                 {
                     b.HasOne("MakePc.Entities.Producto", null)
@@ -357,6 +815,15 @@ namespace MakePc.Data.Migrations
                     b.HasOne("MakePc.Entities.Producto", null)
                         .WithOne()
                         .HasForeignKey("MakePc.Entities.Motherboard", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("MakePc.Entities.PlacaDeVideo", b =>
+                {
+                    b.HasOne("MakePc.Entities.Producto", null)
+                        .WithOne()
+                        .HasForeignKey("MakePc.Entities.PlacaDeVideo", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
