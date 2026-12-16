@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace MakePc.API.Controllers;
 
 /// <summary>
-/// Endpoints REST para gestionar las categorías de productos.
+/// Endpoints REST de solo lectura para consultar las categorías de productos.
 /// </summary>
 [ApiController]
 [Route("api/[controller]")]
@@ -32,51 +32,5 @@ public class CategoriasController(ICategoriaService categoriaService) : ApiContr
         }
 
         return Ok(categoria);
-    }
-
-    [HttpPost]
-    [ProducesResponseType(typeof(CategoriaDto), StatusCodes.Status201Created)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status409Conflict)]
-    public async Task<ActionResult<CategoriaDto>> Create(
-        [FromBody] CategoriaInputDto dto,
-        CancellationToken cancellationToken)
-    {
-        var result = await categoriaService.CreateAsync(dto, cancellationToken);
-        if (result.Status != ServiceStatus.Success)
-        {
-            return FromServiceResult(result);
-        }
-
-        return CreatedAtAction(nameof(GetById), new { id = result.Data!.Id }, result.Data);
-    }
-
-    [HttpPut("{id:int}")]
-    [ProducesResponseType(typeof(CategoriaDto), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    [ProducesResponseType(StatusCodes.Status409Conflict)]
-    public async Task<ActionResult<CategoriaDto>> Update(
-        int id,
-        [FromBody] CategoriaInputDto dto,
-        CancellationToken cancellationToken)
-    {
-        var result = await categoriaService.UpdateAsync(id, dto, cancellationToken);
-        return FromServiceResult(result);
-    }
-
-    [HttpDelete("{id:int}")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    [ProducesResponseType(StatusCodes.Status409Conflict)]
-    public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
-    {
-        var result = await categoriaService.DeleteAsync(id, cancellationToken);
-        if (result.Status == ServiceStatus.Success)
-        {
-            return NoContent();
-        }
-
-        return FromServiceResult(result).Result!;
     }
 }
