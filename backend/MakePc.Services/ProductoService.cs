@@ -94,7 +94,7 @@ public class ProductoService(
         MarcaId = dto.MarcaId
     };
 
-    private static ProductoDto MapToDto(Producto producto) => PopulateBaseDto(new ProductoDto(), producto);
+    internal static ProductoDto MapToDto(Producto producto) => PopulateBaseDto(new ProductoDto(), producto);
 
     private static ProductoDetalleDto MapToDetalleDto(Producto producto)
     {

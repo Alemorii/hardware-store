@@ -22,6 +22,9 @@ builder.Services.AddScoped<IMarcaRepository, MarcaRepository>();
 builder.Services.AddScoped<IMarcaService, MarcaService>();
 builder.Services.AddScoped<IProductoRepository, ProductoRepository>();
 builder.Services.AddScoped<IProductoService, ProductoService>();
+builder.Services.AddScoped<IArmadoRepository, ArmadoRepository>();
+builder.Services.AddScoped<ICompatibilidadService, CompatibilidadService>();
+builder.Services.AddScoped<IArmadoService, ArmadoService>();
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
 builder.Services.AddCors(options =>

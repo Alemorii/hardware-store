@@ -18,6 +18,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Almacenamiento> Almacenamientos => Set<Almacenamiento>();
     public DbSet<Fuente> Fuentes => Set<Fuente>();
     public DbSet<Gabinete> Gabinetes => Set<Gabinete>();
+    public DbSet<Armado> Armados => Set<Armado>();
+    public DbSet<ArmadoProducto> ArmadosProductos => Set<ArmadoProducto>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -216,6 +218,46 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 new Marca { Id = 11, Nombre = "Cooler Master" },
                 new Marca { Id = 12, Nombre = "Logitech" }
             );
+        });
+
+        modelBuilder.Entity<Armado>(entity =>
+        {
+            entity.ToTable("Armados");
+            entity.HasKey(a => a.Id);
+
+            entity.Property(a => a.Nombre)
+                .IsRequired()
+                .HasMaxLength(100)
+                .HasDefaultValue("Mi PC");
+
+            entity.Property(a => a.UserId)
+                .HasMaxLength(450);
+
+            entity.HasIndex(a => a.UserId);
+
+            entity.Property(a => a.FechaCreacion)
+                .IsRequired()
+                .HasDefaultValueSql("NOW()");
+        });
+
+        modelBuilder.Entity<ArmadoProducto>(entity =>
+        {
+            entity.ToTable("ArmadosProductos");
+            entity.HasKey(ap => new { ap.ArmadoId, ap.ProductoId });
+
+            entity.Property(ap => ap.Cantidad)
+                .IsRequired()
+                .HasDefaultValue(1);
+
+            entity.HasOne(ap => ap.Armado)
+                .WithMany(a => a.Items)
+                .HasForeignKey(ap => ap.ArmadoId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(ap => ap.Producto)
+                .WithMany()
+                .HasForeignKey(ap => ap.ProductoId)
+                .OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

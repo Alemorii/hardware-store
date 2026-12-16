@@ -22,6 +22,57 @@ namespace MakePc.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("MakePc.Entities.Armado", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasDefaultValue("Mi PC");
+
+                    b.Property<string>("UserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("character varying(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Armados", (string)null);
+                });
+
+            modelBuilder.Entity("MakePc.Entities.ArmadoProducto", b =>
+                {
+                    b.Property<int>("ArmadoId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ProductoId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Cantidad")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(1);
+
+                    b.HasKey("ArmadoId", "ProductoId");
+
+                    b.HasIndex("ProductoId");
+
+                    b.ToTable("ArmadosProductos", (string)null);
+                });
+
             modelBuilder.Entity("MakePc.Entities.Categoria", b =>
                 {
                     b.Property<int>("Id")
@@ -755,6 +806,25 @@ namespace MakePc.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MakePc.Entities.ArmadoProducto", b =>
+                {
+                    b.HasOne("MakePc.Entities.Armado", "Armado")
+                        .WithMany("Items")
+                        .HasForeignKey("ArmadoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MakePc.Entities.Producto", "Producto")
+                        .WithMany()
+                        .HasForeignKey("ProductoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Armado");
+
+                    b.Navigation("Producto");
+                });
+
             modelBuilder.Entity("MakePc.Entities.Producto", b =>
                 {
                     b.HasOne("MakePc.Entities.Categoria", "Categoria")
@@ -835,6 +905,11 @@ namespace MakePc.Data.Migrations
                         .HasForeignKey("MakePc.Entities.Procesador", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("MakePc.Entities.Armado", b =>
+                {
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("MakePc.Entities.Categoria", b =>
