@@ -15,6 +15,12 @@ public class Producto
     [MaxLength(150)]
     public string Nombre { get; set; } = string.Empty;
 
+    [MaxLength(100)]
+    public string? Modelo { get; set; }
+
+    [MaxLength(500)]
+    public string? ImagenUrl { get; set; }
+
     [Column(TypeName = "numeric(18,2)")]
     [Range(0.01, 999999999.99)]
     public decimal Precio { get; set; }
@@ -27,4 +33,10 @@ public class Producto
 
     [ForeignKey(nameof(CategoriaId))]
     public Categoria? Categoria { get; set; }
+
+    //relacion con marca 
+    [Required]
+    public int MarcaId{get; set;}
+
+    [ForeignKey(nameof(MarcaId))]    public Marca? Marca {get; set;}
 }

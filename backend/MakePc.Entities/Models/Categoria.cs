@@ -14,5 +14,10 @@ public class Categoria
     [MaxLength(100)]
     public string Nombre { get; set; } = string.Empty;
 
+    public int? OrdenPaso { get; set; }
+
+    [Range(1, int.MaxValue)]
+    public int MaxCantidad { get; set; } = 1;
+
     public ICollection<Producto> Productos { get; set; } = new List<Producto>();
 }
