@@ -1,6 +1,7 @@
 using MakePc.Entities.DTOs;
 using MakePc.Services;
 using MakePc.Services.Common;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MakePc.API.Controllers;
@@ -36,9 +37,11 @@ public class ProductosController(IProductoService productoService) : ApiControll
         return Ok(producto);
     }
 
+    [Authorize]
     [HttpPost]
     [ProducesResponseType(typeof(ProductoDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult<ProductoDto>> Create(
         [FromBody] ProductoInputDto dto,
         CancellationToken cancellationToken)
@@ -52,9 +55,11 @@ public class ProductosController(IProductoService productoService) : ApiControll
         return CreatedAtAction(nameof(GetById), new { id = result.Data!.Id }, result.Data);
     }
 
+    [Authorize]
     [HttpPut("{id:int}")]
     [ProducesResponseType(typeof(ProductoDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ProductoDto>> Update(
         int id,
@@ -65,8 +70,10 @@ public class ProductosController(IProductoService productoService) : ApiControll
         return FromServiceResult(result);
     }
 
+    [Authorize]
     [HttpDelete("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
     {
