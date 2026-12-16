@@ -8,13 +8,13 @@ namespace MakePc.Services;
 /// </summary>
 public interface IArmadoService
 {
-    Task<IReadOnlyList<ArmadoDto>> GetAllAsync(string? userId = null, CancellationToken cancellationToken = default);
-    Task<ArmadoDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
-    Task<ArmadoDto> CreateAsync(ArmadoInputDto dto, string? userId = null, CancellationToken cancellationToken = default);
-    Task<ServiceResult<ArmadoDto>> UpdateAsync(int id, ArmadoInputDto dto, CancellationToken cancellationToken = default);
-    Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);
-    Task<ServiceResult<ArmadoDto>> AddOrUpdateItemAsync(int armadoId, ArmadoItemInputDto dto, CancellationToken cancellationToken = default);
-    Task<ServiceResult<ArmadoDto>> RemoveItemAsync(int armadoId, int productoId, CancellationToken cancellationToken = default);
-    Task<ServiceResult<IReadOnlyList<ProductoDto>>> GetOpcionesCompatiblesAsync(int armadoId, int categoriaId, CancellationToken cancellationToken = default);
-    Task<ValidacionArmadoDto?> ValidarAsync(int armadoId, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<ArmadoDto>> GetAllAsync(string userId, CancellationToken cancellationToken = default);
+    Task<ArmadoDto?> GetByIdAsync(int id, string userId, CancellationToken cancellationToken = default);
+    Task<ArmadoDto> CreateAsync(ArmadoInputDto dto, string userId, CancellationToken cancellationToken = default);
+    Task<ServiceResult<ArmadoDto>> UpdateAsync(int id, string userId, ArmadoInputDto dto, CancellationToken cancellationToken = default);
+    Task<bool> DeleteAsync(int id, string userId, CancellationToken cancellationToken = default);
+    Task<ServiceResult<ArmadoDto>> AddOrUpdateItemAsync(int armadoId, string userId, ArmadoItemInputDto dto, CancellationToken cancellationToken = default);
+    Task<ServiceResult<ArmadoDto>> RemoveItemAsync(int armadoId, string userId, int productoId, CancellationToken cancellationToken = default);
+    Task<ServiceResult<IReadOnlyList<ProductoDto>>> GetOpcionesCompatiblesAsync(int armadoId, string userId, int categoriaId, CancellationToken cancellationToken = default);
+    Task<ValidacionArmadoDto?> ValidarAsync(int armadoId, string userId, CancellationToken cancellationToken = default);
 }

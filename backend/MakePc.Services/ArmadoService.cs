@@ -14,19 +14,19 @@ public class ArmadoService(
     ICategoriaRepository categoriaRepository,
     ICompatibilidadService compatibilidadService) : IArmadoService
 {
-    public async Task<IReadOnlyList<ArmadoDto>> GetAllAsync(string? userId = null, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<ArmadoDto>> GetAllAsync(string userId, CancellationToken cancellationToken = default)
     {
         var armados = await armadoRepository.GetAllAsync(userId, cancellationToken);
         return armados.Select(MapToDto).ToList();
     }
 
-    public async Task<ArmadoDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+    public async Task<ArmadoDto?> GetByIdAsync(int id, string userId, CancellationToken cancellationToken = default)
     {
-        var armado = await armadoRepository.GetByIdAsync(id, cancellationToken);
+        var armado = await GetOwnedArmadoAsync(id, userId, cancellationToken);
         return armado is null ? null : MapToDto(armado);
     }
 
-    public async Task<ArmadoDto> CreateAsync(ArmadoInputDto dto, string? userId = null, CancellationToken cancellationToken = default)
+    public async Task<ArmadoDto> CreateAsync(ArmadoInputDto dto, string userId, CancellationToken cancellationToken = default)
     {
         var armado = new Armado
         {
@@ -39,35 +39,37 @@ public class ArmadoService(
         return MapToDto(created);
     }
 
-    public async Task<ServiceResult<ArmadoDto>> UpdateAsync(int id, ArmadoInputDto dto, CancellationToken cancellationToken = default)
+    public async Task<ServiceResult<ArmadoDto>> UpdateAsync(int id, string userId, ArmadoInputDto dto, CancellationToken cancellationToken = default)
     {
-        var updated = await armadoRepository.UpdateNombreAsync(id, dto.Nombre.Trim(), cancellationToken);
-        if (updated is null)
+        if (await GetOwnedArmadoAsync(id, userId, cancellationToken) is null)
         {
-            return new ServiceResult<ArmadoDto>(
-                ServiceStatus.NotFound,
-                ErrorMessage: $"No existe un armado con el id {id}.");
+            return ArmadoNotFound<ArmadoDto>(id);
         }
 
-        return new ServiceResult<ArmadoDto>(ServiceStatus.Success, MapToDto(updated));
+        var updated = await armadoRepository.UpdateNombreAsync(id, dto.Nombre.Trim(), cancellationToken);
+        return new ServiceResult<ArmadoDto>(ServiceStatus.Success, MapToDto(updated!));
     }
 
-    public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
+    public async Task<bool> DeleteAsync(int id, string userId, CancellationToken cancellationToken = default)
     {
+        if (await GetOwnedArmadoAsync(id, userId, cancellationToken) is null)
+        {
+            return false;
+        }
+
         return await armadoRepository.DeleteAsync(id, cancellationToken);
     }
 
     public async Task<ServiceResult<ArmadoDto>> AddOrUpdateItemAsync(
         int armadoId,
+        string userId,
         ArmadoItemInputDto dto,
         CancellationToken cancellationToken = default)
     {
-        var armado = await armadoRepository.GetByIdAsync(armadoId, cancellationToken);
+        var armado = await GetOwnedArmadoAsync(armadoId, userId, cancellationToken);
         if (armado is null)
         {
-            return new ServiceResult<ArmadoDto>(
-                ServiceStatus.NotFound,
-                ErrorMessage: $"No existe un armado con el id {armadoId}.");
+            return ArmadoNotFound<ArmadoDto>(armadoId);
         }
 
         var producto = await productoRepository.GetByIdAsync(dto.ProductoId, cancellationToken);
@@ -108,15 +110,13 @@ public class ArmadoService(
 
     public async Task<ServiceResult<ArmadoDto>> RemoveItemAsync(
         int armadoId,
+        string userId,
         int productoId,
         CancellationToken cancellationToken = default)
     {
-        var armado = await armadoRepository.GetByIdAsync(armadoId, cancellationToken);
-        if (armado is null)
+        if (await GetOwnedArmadoAsync(armadoId, userId, cancellationToken) is null)
         {
-            return new ServiceResult<ArmadoDto>(
-                ServiceStatus.NotFound,
-                ErrorMessage: $"No existe un armado con el id {armadoId}.");
+            return ArmadoNotFound<ArmadoDto>(armadoId);
         }
 
         var removed = await armadoRepository.RemoveItemAsync(armadoId, productoId, cancellationToken);
@@ -133,15 +133,14 @@ public class ArmadoService(
 
     public async Task<ServiceResult<IReadOnlyList<ProductoDto>>> GetOpcionesCompatiblesAsync(
         int armadoId,
+        string userId,
         int categoriaId,
         CancellationToken cancellationToken = default)
     {
-        var armado = await armadoRepository.GetByIdAsync(armadoId, cancellationToken);
+        var armado = await GetOwnedArmadoAsync(armadoId, userId, cancellationToken);
         if (armado is null)
         {
-            return new ServiceResult<IReadOnlyList<ProductoDto>>(
-                ServiceStatus.NotFound,
-                ErrorMessage: $"No existe un armado con el id {armadoId}.");
+            return ArmadoNotFound<IReadOnlyList<ProductoDto>>(armadoId);
         }
 
         if (!await categoriaRepository.ExistsAsync(categoriaId, cancellationToken))
@@ -163,11 +162,21 @@ public class ArmadoService(
         return new ServiceResult<IReadOnlyList<ProductoDto>>(ServiceStatus.Success, compatibles);
     }
 
-    public async Task<ValidacionArmadoDto?> ValidarAsync(int armadoId, CancellationToken cancellationToken = default)
+    public async Task<ValidacionArmadoDto?> ValidarAsync(int armadoId, string userId, CancellationToken cancellationToken = default)
     {
-        var armado = await armadoRepository.GetByIdAsync(armadoId, cancellationToken);
+        var armado = await GetOwnedArmadoAsync(armadoId, userId, cancellationToken);
         return armado is null ? null : compatibilidadService.Validar(armado);
     }
+
+    private async Task<Armado?> GetOwnedArmadoAsync(int id, string userId, CancellationToken cancellationToken)
+    {
+        var armado = await armadoRepository.GetByIdAsync(id, cancellationToken);
+        return armado is null || armado.UserId != userId ? null : armado;
+    }
+
+    private static ServiceResult<T> ArmadoNotFound<T>(int id) => new(
+        ServiceStatus.NotFound,
+        ErrorMessage: $"No existe un armado con el id {id}.");
 
     private ArmadoDto MapToDto(Armado armado)
     {
