@@ -8,8 +8,8 @@ namespace MakePc.Services;
 /// </summary>
 public interface IProductoService
 {
-    Task<IReadOnlyList<ProductoDto>> GetAllAsync(int? categoriaId = null, CancellationToken cancellationToken = default);
-    Task<ProductoDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<ProductoDto>> GetAllAsync(ProductoFiltroDto? filtro = null, CancellationToken cancellationToken = default);
+    Task<ProductoDetalleDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
     Task<ServiceResult<ProductoDto>> CreateAsync(ProductoInputDto dto, CancellationToken cancellationToken = default);
     Task<ServiceResult<ProductoDto>> UpdateAsync(int id, ProductoInputDto dto, CancellationToken cancellationToken = default);
     Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);

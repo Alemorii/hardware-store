@@ -1,4 +1,5 @@
 using MakePc.Entities;
+using MakePc.Entities.DTOs;
 using Microsoft.EntityFrameworkCore;
 
 namespace MakePc.Data.Repositories;
@@ -8,13 +9,39 @@ namespace MakePc.Data.Repositories;
 /// </summary>
 public class ProductoRepository(AppDbContext context) : IProductoRepository
 {
-    public async Task<IReadOnlyList<Producto>> GetAllAsync(int? categoriaId = null, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<Producto>> GetAllAsync(ProductoFiltroDto? filtro = null, CancellationToken cancellationToken = default)
     {
         var query = QueryWithRelations();
 
-        if (categoriaId.HasValue)
+        if (filtro is not null)
         {
-            query = query.Where(p => p.CategoriaId == categoriaId.Value);
+            if (filtro.CategoriaId.HasValue)
+            {
+                query = query.Where(p => p.CategoriaId == filtro.CategoriaId.Value);
+            }
+
+            if (filtro.MarcaId.HasValue)
+            {
+                query = query.Where(p => p.MarcaId == filtro.MarcaId.Value);
+            }
+
+            if (!string.IsNullOrWhiteSpace(filtro.Busqueda))
+            {
+                var term = $"%{filtro.Busqueda.Trim()}%";
+                query = query.Where(p =>
+                    EF.Functions.ILike(p.Nombre, term) ||
+                    (p.Modelo != null && EF.Functions.ILike(p.Modelo, term)));
+            }
+
+            if (filtro.PrecioMin.HasValue)
+            {
+                query = query.Where(p => p.Precio >= filtro.PrecioMin.Value);
+            }
+
+            if (filtro.PrecioMax.HasValue)
+            {
+                query = query.Where(p => p.Precio <= filtro.PrecioMax.Value);
+            }
         }
 
         return await query

@@ -15,17 +15,17 @@ public class ProductosController(IProductoService productoService) : ApiControll
     [HttpGet]
     [ProducesResponseType(typeof(IReadOnlyList<ProductoDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<ProductoDto>>> GetAll(
-        [FromQuery] int? categoriaId,
+        [FromQuery] ProductoFiltroDto filtro,
         CancellationToken cancellationToken)
     {
-        var productos = await productoService.GetAllAsync(categoriaId, cancellationToken);
+        var productos = await productoService.GetAllAsync(filtro, cancellationToken);
         return Ok(productos);
     }
 
     [HttpGet("{id:int}")]
-    [ProducesResponseType(typeof(ProductoDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProductoDetalleDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<ProductoDto>> GetById(int id, CancellationToken cancellationToken)
+    public async Task<ActionResult<ProductoDetalleDto>> GetById(int id, CancellationToken cancellationToken)
     {
         var producto = await productoService.GetByIdAsync(id, cancellationToken);
         if (producto is null)
