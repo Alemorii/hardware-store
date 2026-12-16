@@ -12,7 +12,8 @@ public class CategoriaRepository(AppDbContext context) : ICategoriaRepository
     {
         return await context.Categorias
             .AsNoTracking()
-            .OrderBy(c => c.Id)
+            .OrderBy(c => c.OrdenPaso ?? int.MaxValue)
+            .ThenBy(c => c.Id)
             .ToListAsync(cancellationToken);
     }
 

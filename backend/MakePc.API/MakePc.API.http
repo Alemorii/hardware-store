@@ -29,10 +29,12 @@ POST {{MakePc.API_HostAddress}}/api/productos
 Content-Type: application/json
 
 {
-  "nombre": "Placa de Video RTX 4070",
-  "precio": 750000.00,
+  "nombre": "Mouse Logitech G502 HERO",
+  "modelo": "910-005469",
+  "precio": 59.99,
   "cantidad": 10,
-  "categoriaId": 2
+  "categoriaId": 8,
+  "marcaId": 12
 }
 
 ### Actualizar producto
@@ -40,10 +42,12 @@ PUT {{MakePc.API_HostAddress}}/api/productos/1
 Content-Type: application/json
 
 {
-  "nombre": "Placa de Video RTX 4070 Super",
-  "precio": 820000.00,
-  "cantidad": 8,
-  "categoriaId": 2
+  "nombre": "AMD Ryzen 5 5600X",
+  "modelo": "100-100000065BOX",
+  "precio": 149.99,
+  "cantidad": 10,
+  "categoriaId": 1,
+  "marcaId": 1
 }
 
 ### Eliminar producto

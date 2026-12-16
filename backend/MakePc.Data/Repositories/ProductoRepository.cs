@@ -10,10 +10,7 @@ public class ProductoRepository(AppDbContext context) : IProductoRepository
 {
     public async Task<IReadOnlyList<Producto>> GetAllAsync(int? categoriaId = null, CancellationToken cancellationToken = default)
     {
-        var query = context.Productos
-            .AsNoTracking()
-            .Include(p => p.Categoria)
-            .AsQueryable();
+        var query = QueryWithRelations();
 
         if (categoriaId.HasValue)
         {
@@ -27,9 +24,7 @@ public class ProductoRepository(AppDbContext context) : IProductoRepository
 
     public async Task<Producto?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
-        return await context.Productos
-            .AsNoTracking()
-            .Include(p => p.Categoria)
+        return await QueryWithRelations()
             .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
     }
 
@@ -37,7 +32,7 @@ public class ProductoRepository(AppDbContext context) : IProductoRepository
     {
         context.Productos.Add(producto);
         await context.SaveChangesAsync(cancellationToken);
-        await context.Entry(producto).Reference(p => p.Categoria).LoadAsync(cancellationToken);
+        await LoadRelationsAsync(producto, cancellationToken);
         return producto;
     }
 
@@ -50,12 +45,15 @@ public class ProductoRepository(AppDbContext context) : IProductoRepository
         }
 
         existing.Nombre = producto.Nombre;
+        existing.Modelo = producto.Modelo;
+        existing.ImagenUrl = producto.ImagenUrl;
         existing.Precio = producto.Precio;
         existing.Cantidad = producto.Cantidad;
         existing.CategoriaId = producto.CategoriaId;
+        existing.MarcaId = producto.MarcaId;
 
         await context.SaveChangesAsync(cancellationToken);
-        await context.Entry(existing).Reference(p => p.Categoria).LoadAsync(cancellationToken);
+        await LoadRelationsAsync(existing, cancellationToken);
         return existing;
     }
 
@@ -70,5 +68,16 @@ public class ProductoRepository(AppDbContext context) : IProductoRepository
         context.Productos.Remove(existing);
         await context.SaveChangesAsync(cancellationToken);
         return true;
+    }
+
+    private IQueryable<Producto> QueryWithRelations() => context.Productos
+        .AsNoTracking()
+        .Include(p => p.Categoria)
+        .Include(p => p.Marca);
+
+    private async Task LoadRelationsAsync(Producto producto, CancellationToken cancellationToken)
+    {
+        await context.Entry(producto).Reference(p => p.Categoria).LoadAsync(cancellationToken);
+        await context.Entry(producto).Reference(p => p.Marca).LoadAsync(cancellationToken);
     }
 }

@@ -10,7 +10,8 @@ namespace MakePc.Services;
 /// </summary>
 public class ProductoService(
     IProductoRepository productoRepository,
-    ICategoriaRepository categoriaRepository) : IProductoService
+    ICategoriaRepository categoriaRepository,
+    IMarcaRepository marcaRepository) : IProductoService
 {
     public async Task<IReadOnlyList<ProductoDto>> GetAllAsync(int? categoriaId = null, CancellationToken cancellationToken = default)
     {
@@ -26,43 +27,26 @@ public class ProductoService(
 
     public async Task<ServiceResult<ProductoDto>> CreateAsync(ProductoInputDto dto, CancellationToken cancellationToken = default)
     {
-        if (!await categoriaRepository.ExistsAsync(dto.CategoriaId, cancellationToken))
+        var validationError = await ValidateForeignKeysAsync(dto, cancellationToken);
+        if (validationError is not null)
         {
-            return new ServiceResult<ProductoDto>(
-                ServiceStatus.ValidationError,
-                ErrorMessage: $"La categoría con id {dto.CategoriaId} no existe.");
+            return validationError;
         }
 
-        var entity = new Producto
-        {
-            Nombre = dto.Nombre.Trim(),
-            Precio = dto.Precio,
-            Cantidad = dto.Cantidad,
-            CategoriaId = dto.CategoriaId
-        };
-
+        var entity = MapToEntity(dto);
         var created = await productoRepository.CreateAsync(entity, cancellationToken);
         return new ServiceResult<ProductoDto>(ServiceStatus.Success, MapToDto(created));
     }
 
     public async Task<ServiceResult<ProductoDto>> UpdateAsync(int id, ProductoInputDto dto, CancellationToken cancellationToken = default)
     {
-        if (!await categoriaRepository.ExistsAsync(dto.CategoriaId, cancellationToken))
+        var validationError = await ValidateForeignKeysAsync(dto, cancellationToken);
+        if (validationError is not null)
         {
-            return new ServiceResult<ProductoDto>(
-                ServiceStatus.ValidationError,
-                ErrorMessage: $"La categoría con id {dto.CategoriaId} no existe.");
+            return validationError;
         }
 
-        var entity = new Producto
-        {
-            Id = id,
-            Nombre = dto.Nombre.Trim(),
-            Precio = dto.Precio,
-            Cantidad = dto.Cantidad,
-            CategoriaId = dto.CategoriaId
-        };
-
+        var entity = MapToEntity(dto, id);
         var updated = await productoRepository.UpdateAsync(entity, cancellationToken);
         if (updated is null)
         {
@@ -79,13 +63,48 @@ public class ProductoService(
         return await productoRepository.DeleteAsync(id, cancellationToken);
     }
 
+    private async Task<ServiceResult<ProductoDto>?> ValidateForeignKeysAsync(ProductoInputDto dto, CancellationToken cancellationToken)
+    {
+        if (!await categoriaRepository.ExistsAsync(dto.CategoriaId, cancellationToken))
+        {
+            return new ServiceResult<ProductoDto>(
+                ServiceStatus.ValidationError,
+                ErrorMessage: $"La categoría con id {dto.CategoriaId} no existe.");
+        }
+
+        if (!await marcaRepository.ExistsAsync(dto.MarcaId, cancellationToken))
+        {
+            return new ServiceResult<ProductoDto>(
+                ServiceStatus.ValidationError,
+                ErrorMessage: $"La marca con id {dto.MarcaId} no existe.");
+        }
+
+        return null;
+    }
+
+    private static Producto MapToEntity(ProductoInputDto dto, int id = 0) => new()
+    {
+        Id = id,
+        Nombre = dto.Nombre.Trim(),
+        Modelo = string.IsNullOrWhiteSpace(dto.Modelo) ? null : dto.Modelo.Trim(),
+        ImagenUrl = string.IsNullOrWhiteSpace(dto.ImagenUrl) ? null : dto.ImagenUrl.Trim(),
+        Precio = dto.Precio,
+        Cantidad = dto.Cantidad,
+        CategoriaId = dto.CategoriaId,
+        MarcaId = dto.MarcaId
+    };
+
     private static ProductoDto MapToDto(Producto producto) => new()
     {
         Id = producto.Id,
         Nombre = producto.Nombre,
+        Modelo = producto.Modelo,
+        ImagenUrl = producto.ImagenUrl,
         Precio = producto.Precio,
         Cantidad = producto.Cantidad,
         CategoriaId = producto.CategoriaId,
-        CategoriaNombre = producto.Categoria?.Nombre ?? string.Empty
+        CategoriaNombre = producto.Categoria?.Nombre ?? string.Empty,
+        MarcaId = producto.MarcaId,
+        MarcaNombre = producto.Marca?.Nombre ?? string.Empty
     };
 }

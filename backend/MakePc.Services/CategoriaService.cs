@@ -80,6 +80,8 @@ public class CategoriaService(ICategoriaRepository categoriaRepository) : ICateg
     private static CategoriaDto MapToDto(Categoria categoria) => new()
     {
         Id = categoria.Id,
-        Nombre = categoria.Nombre
+        Nombre = categoria.Nombre,
+        OrdenPaso = categoria.OrdenPaso,
+        MaxCantidad = categoria.MaxCantidad
     };
 }
