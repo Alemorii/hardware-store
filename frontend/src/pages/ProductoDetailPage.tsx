@@ -120,6 +120,9 @@ export function ProductoDetailPage() {
             <span className="font-mono text-2xl font-bold text-emerald-400">
               ${producto.precio.toFixed(2)}
             </span>
+            <span className="text-xs font-mono text-zinc-400 block mt-1">
+              Stock: {producto.cantidad} u.
+            </span>
           </div>
         </div>
 

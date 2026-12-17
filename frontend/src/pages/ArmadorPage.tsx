@@ -206,6 +206,8 @@ export function ArmadorPage() {
                         <h3 className="font-mono font-semibold text-zinc-100 text-sm">{op.nombre}</h3>
                         <Link
                           to={`/productos/${op.id}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="text-[11px] font-mono text-emerald-400 hover:underline"
                         >
                           Ver specs &gt;
