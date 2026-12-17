@@ -1,32 +1,43 @@
 # MakePC
 
-Aplicación fullstack para armar PCs paso a paso con validación de compatibilidad en tiempo real, catálogo de componentes con especificaciones técnicas y autenticación por usuario.
+**MakePC** es una aplicación web para armar tu computadora paso a paso sin preocuparte por incompatibilidades entre piezas. Elegís cada componente en orden —desde el procesador hasta el gabinete— y la plataforma verifica en tiempo real que todo encaje física, técnica y eléctricamente.
 
-## Stack tecnológico
+---
 
-- **Backend:** ASP.NET Core Web API (.NET 8), Entity Framework Core 8.0.11, ASP.NET Core Identity + JWT en cookie `httpOnly`, Swagger/OpenAPI.
-- **Base de datos:** PostgreSQL (Npgsql).
-- **Frontend:** React 19, TypeScript, Vite, React Router, Tailwind CSS v4.
+## ¿Qué podés hacer en MakePC?
 
-## Estructura del repositorio
+- **Armar tu PC paso a paso:** seguí un recorrido guiado de 7 etapas (*Procesador → Motherboard → Memoria RAM → Placa de Video → Almacenamiento → Fuente → Gabinete*). En cada paso ves únicamente los componentes compatibles con lo que ya elegiste.
+- **Validar compatibilidad y consumo en vivo:** conocé al instante el consumo estimado en Watts, el precio total de tu armado y posibles advertencias o conflictos antes de comprar.
+- **Explorar el catálogo técnico:** buscá componentes por nombre o modelo, filtrá por categoría y marca, y revisá la ficha técnica detallada de cada producto.
+- **Guardar tus armados:** creá una cuenta para administrar múltiples configuraciones y editar o actualizar tus piezas cuando quieras.
 
-```text
-hardware-store/
-├── backend/
-│   ├── MakePc.API/        # Controllers, Program.cs, GlobalExceptionHandler
-│   ├── MakePc.Services/   # Lógica de negocio y CompatibilidadService
-│   ├── MakePc.Data/       # AppDbContext, repositorios y migraciones EF Core
-│   └── MakePc.Entities/   # Modelos (herencia TPT), enums y DTOs
-└── frontend/              # Aplicación React + Vite + TypeScript
-```
+### ¿Qué verifica el armador automáticamente?
 
-## Requisitos previos
+- **Procesador y Motherboard:** que compartan el mismo zócalo (socket).
+- **Motherboard y Memoria RAM:** que coincida el tipo de memoria (`DDR4` / `DDR5`), la cantidad de módulos disponibles y la capacidad máxima soportada.
+- **Motherboard y Gabinete:** que el tamaño de la placa (`ITX`, `MicroATX`, `ATX`, `EATX`) entre en el gabinete.
+- **Placa de Video y Gabinete:** que el largo de la GPU no supere el espacio máximo del gabinete.
+- **Almacenamiento y Motherboard:** que la cantidad de discos NVMe no exceda los slots M.2 disponibles.
+- **Fuente de alimentación:** que la potencia cubra el consumo estimado del equipo con margen recomendado.
+
+---
+
+## Probar la aplicación (Cuenta de prueba)
+
+Podés registrarte con tu propio correo o ingresar directamente con la cuenta demo incluida al iniciar el sistema:
+
+- **Email:** `demo@makepc.dev`
+- **Contraseña:** `Demo1234`
+
+---
+
+## Instalación y ejecución en local
+
+### Requisitos previos
 
 - [.NET 8 SDK](https://dotnet.microsoft.com/download)
 - [Node.js 20+](https://nodejs.org/)
-- PostgreSQL 16+ (local o en Docker)
-
-## Configuración y ejecución local
+- PostgreSQL 16+ (local o Docker)
 
 ### 1. Base de datos (Docker)
 
@@ -41,54 +52,53 @@ docker run -d --name makepc-db `
 
 ### 2. Backend (`backend/`)
 
-1. Copiá `backend/MakePc.API/appsettings.Example.json` o configurá tu `ConnectionStrings:DefaultConnection` y `Jwt:Key` mediante **User Secrets**  
+Configurá la cadena de conexión y la clave JWT usando User Secrets (ver estructura de variables en `backend/MakePc.API/appsettings.Example.json`):
 
-   ```powershell
-   cd backend
-   dotnet user-secrets init --project MakePc.API
-   dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=makepc;Username=postgres;Password=postgres" --project MakePc.API
-   dotnet user-secrets set "Jwt:Key" "TU_CLAVE_SECRETA_MINIMO_32_CARACTERES" --project MakePc.API
-   ```
+```powershell
+cd backend
+dotnet user-secrets init --project MakePc.API
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=makepc;Username=postgres;Password=postgres" --project MakePc.API
+dotnet user-secrets set "Jwt:Key" "CAMBIAR_POR_CLAVE_SEGURA_MIN_32_CARACTERES" --project MakePc.API
+dotnet run --project MakePc.API
+```
 
-2. Ejecutá la API (al iniciar aplica las migraciones, siembra categorías, marcas, 24 componentes y el usuario demo automáticamente):
+Al iniciar por primera vez, la API aplica las migraciones y carga las categorías, marcas, productos iniciales y el usuario demo automáticamente.
 
-   ```powershell
-   dotnet run --project MakePc.API
-   ```
-
-   - API: `http://localhost:5177`
-   - Swagger: `http://localhost:5177/swagger`
+- **API:** `http://localhost:5177`
+- **Swagger:** `http://localhost:5177/swagger`
 
 ### 3. Frontend (`frontend/`)
 
-1. Creá `frontend/.env.local` tomando como base `frontend/.env.example`:
+Creá el archivo `frontend/.env.local` a partir de `frontend/.env.example`:
 
-   ```env
-   VITE_API_URL=http://localhost:5177
-   ```
+```env
+VITE_API_URL=http://localhost:5177
+```
 
-2. Instalá dependencias y levantá el servidor de desarrollo:
+Instalá las dependencias y levantá el servidor de desarrollo:
 
-   ```powershell
-   cd frontend
-   npm install
-   npm run dev
-   ```
+```powershell
+cd frontend
+npm install
+npm run dev
+```
 
-   - App: `http://localhost:5173`
+- **Web:** `http://localhost:5173`
 
-## Usuario demo
+---
 
-Al iniciar el backend por primera vez se crea automáticamente un usuario de prueba:
+## Stack y estructura
 
-- **Email:** `demo@makepc.dev`
-- **Contraseña:** `Demo1234`
+- **Frontend:** React 19, TypeScript, Vite, React Router, Tailwind CSS v4.
+- **Backend:** ASP.NET Core Web API (.NET 8), Entity Framework Core 8, ASP.NET Core Identity + JWT (`httpOnly` cookie).
+- **Base de datos:** PostgreSQL (Npgsql).
 
-## Reglas de compatibilidad implementadas
-
-- **CPU ↔ Motherboard:** coincidencia de `Socket` (`AM4`, `AM5`, `LGA1700`, `LGA1851`).
-- **Motherboard ↔ RAM:** `TipoMemoria` (`DDR4` / `DDR5`), cantidad total de módulos vs `SlotsRam` y capacidad total vs `MaxRamGb`.
-- **Motherboard ↔ Gabinete:** `FactorForma` (`ITX < MicroATX < ATX < EATX`).
-- **GPU ↔ Gabinete:** `LongitudMm` vs `MaxLongitudGpuMm`.
-- **Almacenamiento ↔ Motherboard:** cantidad de unidades `NVMe` vs `SlotsM2`.
-- **Fuente:** potencia vs consumo estimado (`TDP CPU + TDP GPU + 100W`), con error si es insuficiente o advertencia si el margen es menor al 20%.
+```text
+hardware-store/
+├── backend/
+│   ├── MakePc.API/        # Controllers, Program.cs, configuración y Dockerfile
+│   ├── MakePc.Services/   # Servicios de negocio y motor de compatibilidad
+│   ├── MakePc.Data/       # AppDbContext, repositorios y migraciones
+│   └── MakePc.Entities/   # Modelos (herencia TPT), enums y DTOs
+└── frontend/              # Aplicación React + Vite + TypeScript
+```
