@@ -131,7 +131,7 @@ public class ArmadoService(
         return new ServiceResult<ArmadoDto>(ServiceStatus.Success, MapToDto(actualizado!));
     }
 
-    public async Task<ServiceResult<IReadOnlyList<ProductoDto>>> GetOpcionesCompatiblesAsync(
+    public async Task<ServiceResult<IReadOnlyList<ProductoDetalleDto>>> GetOpcionesCompatiblesAsync(
         int armadoId,
         string userId,
         int categoriaId,
@@ -140,12 +140,12 @@ public class ArmadoService(
         var armado = await GetOwnedArmadoAsync(armadoId, userId, cancellationToken);
         if (armado is null)
         {
-            return ArmadoNotFound<IReadOnlyList<ProductoDto>>(armadoId);
+            return ArmadoNotFound<IReadOnlyList<ProductoDetalleDto>>(armadoId);
         }
 
         if (!await categoriaRepository.ExistsAsync(categoriaId, cancellationToken))
         {
-            return new ServiceResult<IReadOnlyList<ProductoDto>>(
+            return new ServiceResult<IReadOnlyList<ProductoDetalleDto>>(
                 ServiceStatus.ValidationError,
                 ErrorMessage: $"La categoría con id {categoriaId} no existe.");
         }
@@ -156,10 +156,10 @@ public class ArmadoService(
 
         var compatibles = candidatos
             .Where(p => compatibilidadService.EsCompatibleConArmado(armado, p))
-            .Select(ProductoService.MapToDto)
+            .Select(ProductoService.MapToDetalleDto)
             .ToList();
 
-        return new ServiceResult<IReadOnlyList<ProductoDto>>(ServiceStatus.Success, compatibles);
+        return new ServiceResult<IReadOnlyList<ProductoDetalleDto>>(ServiceStatus.Success, compatibles);
     }
 
     public async Task<ValidacionArmadoDto?> ValidarAsync(int armadoId, string userId, CancellationToken cancellationToken = default)

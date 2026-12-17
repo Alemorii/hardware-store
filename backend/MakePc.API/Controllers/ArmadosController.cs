@@ -102,10 +102,10 @@ public class ArmadosController(IArmadoService armadoService) : ApiControllerBase
     }
 
     [HttpGet("{id:int}/opciones")]
-    [ProducesResponseType(typeof(IReadOnlyList<ProductoDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(IReadOnlyList<ProductoDetalleDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<IReadOnlyList<ProductoDto>>> GetOpcionesCompatibles(
+    public async Task<ActionResult<IReadOnlyList<ProductoDetalleDto>>> GetOpcionesCompatibles(
         int id,
         [FromQuery] int categoriaId,
         CancellationToken cancellationToken)

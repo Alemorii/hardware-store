@@ -15,6 +15,6 @@ public interface IArmadoService
     Task<bool> DeleteAsync(int id, string userId, CancellationToken cancellationToken = default);
     Task<ServiceResult<ArmadoDto>> AddOrUpdateItemAsync(int armadoId, string userId, ArmadoItemInputDto dto, CancellationToken cancellationToken = default);
     Task<ServiceResult<ArmadoDto>> RemoveItemAsync(int armadoId, string userId, int productoId, CancellationToken cancellationToken = default);
-    Task<ServiceResult<IReadOnlyList<ProductoDto>>> GetOpcionesCompatiblesAsync(int armadoId, string userId, int categoriaId, CancellationToken cancellationToken = default);
+    Task<ServiceResult<IReadOnlyList<ProductoDetalleDto>>> GetOpcionesCompatiblesAsync(int armadoId, string userId, int categoriaId, CancellationToken cancellationToken = default);
     Task<ValidacionArmadoDto?> ValidarAsync(int armadoId, string userId, CancellationToken cancellationToken = default);
 }

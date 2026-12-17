@@ -96,7 +96,7 @@ export const api = {
     removeItem: (armadoId: number, productoId: number) =>
       request<Armado>(`/api/armados/${armadoId}/items/${productoId}`, { method: 'DELETE' }),
     getOpciones: (armadoId: number, categoriaId: number) =>
-      request<Producto[]>(`/api/armados/${armadoId}/opciones?categoriaId=${categoriaId}`),
+      request<ProductoDetalle[]>(`/api/armados/${armadoId}/opciones?categoriaId=${categoriaId}`),
     validar: (armadoId: number) => request<ValidacionArmado>(`/api/armados/${armadoId}/validacion`),
   },
 };

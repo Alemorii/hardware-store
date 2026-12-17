@@ -96,7 +96,7 @@ public class ProductoService(
 
     internal static ProductoDto MapToDto(Producto producto) => PopulateBaseDto(new ProductoDto(), producto);
 
-    private static ProductoDetalleDto MapToDetalleDto(Producto producto)
+    internal static ProductoDetalleDto MapToDetalleDto(Producto producto)
     {
         var dto = PopulateBaseDto(new ProductoDetalleDto(), producto);
         dto.Specs = MapSpecs(producto);

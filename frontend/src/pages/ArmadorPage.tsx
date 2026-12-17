@@ -2,7 +2,29 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api/client';
 import { ProductThumb } from '../components/ProductThumb';
-import type { Armado, Categoria, Producto } from '../types';
+import type { Armado, Categoria, ProductoDetalle } from '../types';
+
+function formatSpecSummary(specs: ProductoDetalle['specs']): string[] {
+  if (!specs) return [];
+  const tags: string[] = [];
+  if (specs.socket) tags.push(String(specs.socket));
+  if (specs.nucleos) tags.push(`${specs.nucleos}C/${specs.hilos}T`);
+  if (specs.frecuenciaBoostGhz) tags.push(`${specs.frecuenciaBoostGhz} GHz`);
+  if (specs.tipoMemoria) tags.push(String(specs.tipoMemoria));
+  if (specs.factorForma) tags.push(String(specs.factorForma));
+  if (specs.slotsRam) tags.push(`${specs.slotsRam} slots`);
+  if (specs.tipo && specs.capacidadGb) tags.push(`${specs.tipo} ${specs.capacidadGb}GB`);
+  else if (specs.capacidadGb) tags.push(`${specs.capacidadGb} GB`);
+  if (specs.frecuenciaMhz) tags.push(`${specs.frecuenciaMhz} MHz`);
+  if (specs.vramGb) tags.push(`${specs.vramGb} GB VRAM`);
+  if (specs.longitudMm) tags.push(`${specs.longitudMm} mm`);
+  if (specs.tdpWatts) tags.push(`${specs.tdpWatts}W`);
+  if (specs.potenciaWatts) tags.push(`${specs.potenciaWatts}W`);
+  if (specs.certificacion) tags.push(String(specs.certificacion));
+  if (specs.factorFormaMaximo) tags.push(`Hasta ${specs.factorFormaMaximo}`);
+  if (specs.maxLongitudGpuMm) tags.push(`GPU ≤ ${specs.maxLongitudGpuMm} mm`);
+  return tags.slice(0, 3);
+}
 
 export function ArmadorPage() {
   const { id } = useParams();
@@ -11,7 +33,7 @@ export function ArmadorPage() {
   const [armado, setArmado] = useState<Armado | null>(null);
   const [pasos, setPasos] = useState<Categoria[]>([]);
   const [stepIndex, setStepIndex] = useState(0);
-  const [opciones, setOpciones] = useState<Producto[]>([]);
+  const [opciones, setOpciones] = useState<ProductoDetalle[]>([]);
   const [cantidades, setCantidades] = useState<Record<number, number>>({});
 
   const [loading, setLoading] = useState(true);
@@ -204,6 +226,18 @@ export function ArmadorPage() {
                           {op.marcaNombre}
                         </span>
                         <h3 className="font-mono font-semibold text-zinc-100 text-sm">{op.nombre}</h3>
+                        {formatSpecSummary(op.specs).length > 0 && (
+                          <div className="flex flex-wrap gap-1 mt-1.5 mb-1">
+                            {formatSpecSummary(op.specs).map((tag) => (
+                              <span
+                                key={tag}
+                                className="px-1.5 py-0.5 text-[10px] font-mono bg-zinc-950 border border-zinc-800 text-zinc-300"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                         <Link
                           to={`/productos/${op.id}`}
                           target="_blank"
