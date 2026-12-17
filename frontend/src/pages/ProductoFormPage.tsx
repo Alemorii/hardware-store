@@ -104,7 +104,7 @@ export function ProductoFormPage() {
 
       <div className="bg-zinc-900 border border-zinc-800 p-6">
         <div className="mb-5 border-b border-zinc-800 pb-3">
-          <span className="text-xs font-mono text-amber-400 uppercase">
+          <span className="text-xs font-mono text-purple-400 uppercase">
             // {isEditing ? 'EDIT_PRODUCT' : 'NEW_PRODUCT'}
           </span>
           <h1 className="text-xl font-mono font-bold text-zinc-100 mt-1">

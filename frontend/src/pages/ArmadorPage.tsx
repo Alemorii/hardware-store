@@ -140,7 +140,7 @@ export function ArmadorPage() {
           </Link>
           <h1 className="text-2xl font-mono font-bold text-zinc-100 mt-1">{armado.nombre}</h1>
         </div>
-        <div className="font-mono text-xs text-amber-400 uppercase">
+        <div className="font-mono text-xs text-purple-400 uppercase">
           // PASO {stepIndex + 1} DE {pasos.length}
         </div>
       </div>
@@ -189,7 +189,7 @@ export function ArmadorPage() {
               </p>
             </div>
             {pasoActual && pasoActual.maxCantidad > 1 && (
-              <span className="px-2 py-1 text-[11px] font-mono bg-amber-500/10 border border-amber-500/40 text-amber-300">
+              <span className="px-2 py-1 text-[11px] font-mono bg-purple-500/15 border border-purple-500/40 text-purple-300">
                 MÁX. {pasoActual.maxCantidad} UNIDADES
               </span>
             )}
@@ -330,7 +330,7 @@ export function ArmadorPage() {
 
           <div className="p-3 bg-zinc-950 border border-zinc-800 flex items-center justify-between font-mono text-xs">
             <span className="text-zinc-400">Consumo estimado</span>
-            <span className="text-amber-400 font-bold">{armado.validacion.potenciaEstimadaWatts} W</span>
+            <span className="text-purple-400 font-bold">{armado.validacion.potenciaEstimadaWatts} W</span>
           </div>
 
           {armado.validacion.issues.length > 0 && (
@@ -359,7 +359,7 @@ export function ArmadorPage() {
               {armado.items.map((item) => (
                 <li key={item.productoId} className="py-2.5 flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <span className="block text-[10px] font-mono text-amber-400 uppercase">
+                    <span className="block text-[10px] font-mono text-purple-400 uppercase">
                       {item.categoriaNombre}
                     </span>
                     <span className="block font-mono text-xs text-zinc-100 truncate">

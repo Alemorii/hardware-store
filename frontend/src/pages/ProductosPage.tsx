@@ -58,7 +58,7 @@ export function ProductosPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-800 pb-4">
         <div>
-          <span className="text-xs font-mono text-amber-400 uppercase">// HARDWARE_INDEX</span>
+          <span className="text-xs font-mono text-purple-400 uppercase">// HARDWARE_INDEX</span>
           <h1 className="text-2xl font-mono font-bold text-zinc-100 mt-1">Catálogo de componentes</h1>
         </div>
         <div className="flex items-center gap-2">
@@ -147,7 +147,7 @@ export function ProductosPage() {
                   />
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 text-[11px] font-mono uppercase">
-                      <span className="text-amber-400">{p.categoriaNombre}</span>
+                      <span className="text-purple-400">{p.categoriaNombre}</span>
                       <span className="text-zinc-600">//</span>
                       <span className="text-zinc-500">{p.marcaNombre}</span>
                     </div>

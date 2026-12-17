@@ -34,7 +34,7 @@ export function LoginPage() {
   return (
     <div className="max-w-md mx-auto mt-8 bg-zinc-900 border border-zinc-800 p-6">
       <div className="mb-5 border-b border-zinc-800 pb-3">
-        <span className="text-xs font-mono text-amber-400 uppercase">// AUTH_SESSION</span>
+        <span className="text-xs font-mono text-purple-400 uppercase">// AUTH_SESSION</span>
         <h1 className="text-xl font-mono font-bold text-zinc-100 mt-1">Iniciar sesión</h1>
       </div>
 

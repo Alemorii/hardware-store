@@ -8,7 +8,7 @@ export function HomePage() {
     <div className="space-y-10 py-4">
       <section className="bg-zinc-900 border border-zinc-800 p-6 sm:p-10 space-y-6">
         <div className="space-y-2">
-          <span className="text-xs font-mono text-amber-400 uppercase tracking-wider">
+          <span className="text-xs font-mono text-purple-400 uppercase tracking-wider">
             // SYSTEM_INIT · PC_BUILDER_v1.0
           </span>
           <h1 className="text-3xl sm:text-4xl font-mono font-bold text-zinc-100">
@@ -36,7 +36,7 @@ export function HomePage() {
           {!user && (
             <Link
               to="/login"
-              className="px-4 py-2.5 text-xs font-mono uppercase text-zinc-400 hover:text-amber-300 transition-colors"
+              className="px-4 py-2.5 text-xs font-mono uppercase text-zinc-400 hover:text-purple-300 transition-colors"
             >
               Iniciar sesión
             </Link>
@@ -54,7 +54,7 @@ export function HomePage() {
         </div>
 
         <div className="bg-zinc-900 border border-zinc-800 p-5 space-y-2">
-          <span className="font-mono text-xs text-amber-400">[02] VALIDACIÓN_REAL</span>
+          <span className="font-mono text-xs text-purple-400">[02] VALIDACIÓN_REAL</span>
           <h2 className="font-mono font-semibold text-zinc-100">Motor de compatibilidad</h2>
           <p className="text-xs text-zinc-400">
             Detecta conflictos de socket, DDR4/DDR5, largo de GPU, factor de forma y margen de watts.

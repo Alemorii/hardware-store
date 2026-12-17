@@ -105,7 +105,7 @@ export function ProductoDetailPage() {
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-800 pb-4">
           <div>
             <div className="flex items-center gap-3 text-xs font-mono uppercase">
-              <span className="text-amber-400">{producto.categoriaNombre}</span>
+              <span className="text-purple-400">{producto.categoriaNombre}</span>
               <span className="text-zinc-600">//</span>
               <span className="text-zinc-300">{producto.marcaNombre}</span>
             </div>
@@ -135,7 +135,7 @@ export function ProductoDetailPage() {
         )}
 
         <div>
-          <h2 className="font-mono text-xs text-amber-400 uppercase mb-3">
+          <h2 className="font-mono text-xs text-purple-400 uppercase mb-3">
             // Especificaciones técnicas
           </h2>
           {specEntries.length === 0 ? (

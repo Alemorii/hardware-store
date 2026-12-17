@@ -51,7 +51,7 @@ export function MisArmadosPage() {
   return (
     <div className="space-y-6">
       <div className="border-b border-zinc-800 pb-4">
-        <span className="text-xs font-mono text-amber-400 uppercase">// BUILD_PROFILES</span>
+        <span className="text-xs font-mono text-purple-400 uppercase">// BUILD_PROFILES</span>
         <h1 className="text-2xl font-mono font-bold text-zinc-100 mt-1">Mis armados de PC</h1>
       </div>
 
