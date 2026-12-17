@@ -124,6 +124,21 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await db.Database.MigrateAsync();
+
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+    const string demoEmail = "demo@makepc.dev";
+    if (await userManager.FindByEmailAsync(demoEmail) is null)
+    {
+        await userManager.CreateAsync(
+            new IdentityUser { UserName = demoEmail, Email = demoEmail },
+            "Demo1234");
+    }
+}
+
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
