@@ -41,7 +41,7 @@ docker run -d --name makepc-db `
 
 ### 2. Backend (`backend/`)
 
-1. Copiá `backend/MakePc.API/appsettings.Example.json` o configurá tu `ConnectionStrings:DefaultConnection` y `Jwt:Key` mediante **User Secrets** (nunca subas claves reales al repositorio):
+1. Copiá `backend/MakePc.API/appsettings.Example.json` o configurá tu `ConnectionStrings:DefaultConnection` y `Jwt:Key` mediante **User Secrets**  
 
    ```powershell
    cd backend
