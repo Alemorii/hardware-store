@@ -28,6 +28,9 @@ export function Layout() {
             </Link>
             <nav className="flex items-center gap-1 sm:gap-2">
               <NavLink to="/" end className={navLinkClass}>
+                Inicio
+              </NavLink>
+              <NavLink to="/productos" className={navLinkClass}>
                 Catálogo
               </NavLink>
               <NavLink to="/armador" className={navLinkClass}>

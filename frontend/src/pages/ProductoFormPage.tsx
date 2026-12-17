@@ -98,7 +98,7 @@ export function ProductoFormPage() {
 
   return (
     <div className="max-w-xl mx-auto space-y-4">
-      <Link to="/" className="inline-block font-mono text-xs text-zinc-400 hover:text-emerald-400">
+      <Link to="/productos" className="inline-block font-mono text-xs text-zinc-400 hover:text-emerald-400">
         &lt; Volver al catálogo
       </Link>
 

@@ -71,7 +71,7 @@ export function ProductoDetailPage() {
     setDeleting(true);
     try {
       await api.productos.delete(producto.id);
-      navigate('/');
+      navigate('/productos');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'No se pudo eliminar el producto.');
       setDeleting(false);
@@ -86,7 +86,7 @@ export function ProductoDetailPage() {
     return (
       <div className="max-w-lg mx-auto bg-zinc-900 border border-zinc-800 p-6 space-y-4">
         <p className="font-mono text-sm text-red-400">[ERR] {error ?? 'Producto no encontrado.'}</p>
-        <Link to="/" className="inline-block font-mono text-xs text-emerald-400 hover:underline">
+        <Link to="/productos" className="inline-block font-mono text-xs text-emerald-400 hover:underline">
           &lt; Volver al catálogo
         </Link>
       </div>
@@ -97,7 +97,7 @@ export function ProductoDetailPage() {
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
-      <Link to="/" className="inline-block font-mono text-xs text-zinc-400 hover:text-emerald-400">
+      <Link to="/productos" className="inline-block font-mono text-xs text-zinc-400 hover:text-emerald-400">
         &lt; Volver al catálogo
       </Link>
 
