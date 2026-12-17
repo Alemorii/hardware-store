@@ -2,6 +2,9 @@
 
 **MakePC** es una aplicación web para armar tu computadora paso a paso sin preocuparte por incompatibilidades entre piezas. Elegís cada componente en orden —desde el procesador hasta el gabinete— y la plataforma verifica en tiempo real que todo encaje física, técnica y eléctricamente.
 
+- **App en producción:** https://makepc.vercel.app
+- **API:** https://makepc.onrender.com
+
 ---
 
 ## ¿Qué podés hacer en MakePC?
